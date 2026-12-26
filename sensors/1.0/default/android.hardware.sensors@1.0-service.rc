@@ -1,0 +1,11 @@
+# Runs through a wrapper: the legacy MTK HAL opens its alsps control sysfs
+# attributes by relative path, so the process must start with cwd set to
+# /sys/class/misc/m_alsps_misc (Android 11 init has no "chdir" option).
+# "input" group is required to open /dev/input/event* (root:input 0660).
+service vendor.sensors-hal-1-0 /vendor/bin/hw/sensors-hal-wrapper
+    interface android.hardware.sensors@1.0::ISensors default
+    class hal
+    user system
+    group system wakelock uhid context_hub input
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
